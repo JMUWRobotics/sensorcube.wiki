@@ -10,4 +10,5 @@ In contrast to the Sensor Cube IMU no magnetometer data is included in the messa
 Hint: You can use the example _processIMU_ as a starting point!
 2. Inspect the sensor data. If all other parameters (size, price, energy budget, etc.) are unimportant, which sensor would you choose just based on the provided data captures? The KVH 1750 IMU (_imu\_raw\_kvh1750\_static.json_), the Phidget Spatial (_imu\_raw\_phidgets\_static.json_), or the IMU in the Sensor Cube? Explain your decision.
 
+<p align=center>
 <img src="https://github.com/JMUWRobotics/sensorcube/blob/main/doc/images/phidgets_spatial_kvh_fog.jpg" width="400">
