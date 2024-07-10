@@ -11,7 +11,7 @@ Clone the repository:
 Alternatively, download the main branch as a ZIP-File from [https://github.com/JMUWRobotics/sensorcube/archive/refs/heads/main.zip](https://github.com/JMUWRobotics/sensorcube/archive/refs/heads/main.zip).
 
 ## Configuration
-In the root directory is a configuration file _config.json_. In the Kerbal Space Lab you do not need to edit this file. If you use the Sensor Cube with another PC, please make sure to set _serial\_port_ (typically _/dev/ttyACM[0-9]_ on Linux or _COM[1-9]_ on Windows) and the correct _camera\_index_ for the stereo camera.
+In the root directory is a configuration file _config.json_. If you use the Sensor Cube with another PC, please make sure to set _serial\_port_ (typically _/dev/ttyACM[0-9]_ on Linux or _COM[1-9]_ on Windows) and the correct _camera\_index_ for the stereo camera.
 
 _config.json_
 ```
