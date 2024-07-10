@@ -6,7 +6,7 @@ Clone the repository [https://github.com/JMUWRobotics/sensorcube](https://github
 
 Clone the repository:
 
-`    $ git clone https://github.com/JMUWRobotics/sensorcube.git`
+`git clone https://github.com/JMUWRobotics/sensorcube.git`
 
 Alternatively, download the main branch as a ZIP-File from [https://github.com/JMUWRobotics/sensorcube/archive/refs/heads/main.zip](https://github.com/JMUWRobotics/sensorcube/archive/refs/heads/main.zip).
 
@@ -15,13 +15,13 @@ In the root directory is a configuration file _config.json_. In the Kerbal Space
 
 _config.json_
 ```
-    {
-        "serial_port" : "/dev/ttyACM0",
-        "serial_baudrate" : 921600,
-        "camera_index" : 0,
-        "camera_width" : 1600,
-        "camera_height": 800
-    }
+{
+    "serial_port" : "/dev/ttyACM0",
+    "serial_baudrate" : 921600,
+    "camera_index" : 0,
+    "camera_width" : 1600,
+    "camera_height": 800
+}
 ```
 
 The Python examples load this file relative to the _*.py_ source files. For the C++ examples CMake sets the path relative to the project source dir and bakes the path in the executables.
@@ -33,23 +33,23 @@ On GNU/Linux make sure that you have access rights for the serial device (typica
 
 Check the access rights to _/dev/ttyACM[0-9]_) by running:
 ```
-    $ ls -lah /dev/ttyACM0
+ls -lah /dev/ttyACM0
 ```
 
 For example, on Ubuntu the default owner of the device is root with access rights for the group _dialout_:
 ```
-    crw-rw-rw-+ 1 root dialout 166, 0 Apr 25 12:00 /dev/ttyACM0
+crw-rw-rw-+ 1 root dialout 166, 0 Apr 25 12:00 /dev/ttyACM0
 ```
 
 You can add your user _<user\_name>_ to the group _dialout_ by running:
 ```
-    $ sudo gpasswd -a <user_name> dialout
+sudo gpasswd -a <user_name> dialout
 ```
 
 Alternatively, the repository includes a udev rule, which grants read and write access to the device for all users:
 ```
-    $ sudo cp udev/99-sensorcube.rules /etc/udev/rules.d/
-    $ sudo udevadm control --reload-rules
+sudo cp udev/99-sensorcube.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
 ```
 
 ## Alternative 1: Using Python
@@ -61,7 +61,7 @@ _python3-opencv, python3-serial, python3-matplotlib, python3-numpy_.\
 \
 Or, use _pip_ to install the dependencies:
 ```
-    $ pip install opencv-python pyserial matplotlib numpy
+pip install opencv-python pyserial matplotlib numpy
 ```
 * Inspect the Python examples in the directory _examples/python_.
 
@@ -91,23 +91,22 @@ You can download CMake from [https://cmake.org/download/](https://cmake.org/down
 * Build the C++ examples. The recommended way of building a project with CMake is by doing an out-of-source build.\
 This can be done like this:
 ```
-    $ cd examples/cpp
-    $ mkdir build && cd build
-    $ cmake ..
-    $ make
+cd examples/cpp
+mkdir build && cd build
+cmake ..
+make
 ```
-If OpenCV is not installed in the standard paths, you might need to set the OpenCV directory:
+* If OpenCV is not installed in the standard paths, you might need to set the OpenCV directory:
 ```
-    $ cmake -DOpenCV_DIR=<Path to directory OpenCVConfig.cmake> ..
+cmake -DOpenCV_DIR=<Path to directory OpenCVConfig.cmake> ..
 ```
-If you are using the OpenCV binary release on Windows, you need to specify the path to the unpacked directory _opencv/build/x64/vc16/lib_.\
-\
-Different CMake Generators are available, such as Unix Makefiles or Ninja. On Windows CMake can create, for example, Visual Studio project files, NMake, or Unix Makefiles:\
+* If you are using the OpenCV binary release on Windows, you need to specify the path to the unpacked directory _opencv/build/x64/vc16/lib_.
+* Different CMake Generators are available, such as Unix Makefiles or Ninja. On Windows CMake can create, for example, Visual Studio project files, NMake, or Unix Makefiles:\
 [https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html](https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html)\
 \
 For example, on Windows you can run from the Visual Studio developer command prompt:
 ```
-    $ cmake -G "NMake Makefiles" ..
-    $ nmake
+cmake -G "NMake Makefiles" ..
+nmake
 ```
 * Inspect the C++ examples in the directory _examples/cpp/src_.
