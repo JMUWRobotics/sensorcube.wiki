@@ -13,12 +13,13 @@ Each JSON message includes a single sensor reading:
 * _wx/wy/wz_: Vector of the angular velocity $\left( \omega_x, \omega_y, \omega_z \right)^T$ in $\frac{\mathrm{deg}}{s}$
 * _mx/my/mz_: Vector of the magnetic flux density in $\mu T$
 
-* Run the IMU display tool an familarilize yourself with the IMU measurments. Move/Rotate the IMU around all axis.
+1. Run the IMU display tool an familarilize yourself with the IMU measurments. Move/Rotate the IMU around all axis.
 ```
 python3 showIMU.py
 ```
-* How are the axes of the IMU aligned?
-* Record IMU data to a file. You can use the following tool:
+2. How are the axes of the IMU aligned?
+
+3. Record IMU data to a file. You can use the following tool:
 ```
 python3 recordMessages.py -m imu_raw -f imu_data.json
 ```
@@ -26,17 +27,22 @@ Hint: You can use this tool without the file option to print any message!
 ```
 python3 recordMessages.py -m <message_type>
 ```
-* Plot the data of the recorded file:
+4. Plot the data of the recorded file:
 ```
 python3 plotIMU.py imu_data.json
 ```
-* Compute the Fast Fourier Transform (FFT) of the acceleration:
+5. Compute the Fast Fourier Transform (FFT) of the acceleration:
 ```
 python3 fftIMU.py imu_data.json
 ```
 Note: This Python script computes the FFT of the norm of the acceleration vector.
-* Redo the experiment and record an IMU log while moving the IMU up an down with a constant frequency, e.g., approximately 2Hz.
-* Interpret the FFT plot for this data log. What do the peaks in the FFT represent?
-* Why is the plot symmetric with respect to the central frequency of 50~Hz?
-* What is this frequency called?
-* Assume the signal is bandlimited with no frequencies higher than $B$ hertz. Why do we need to sample signals with a sample rate of $f_s > 2B$? What happens if a signal is sampled with exactly twice the bandlimit $f_s = 2B$?
+
+6. Redo the experiment and record an IMU log while moving the IMU up an down with a constant frequency, e.g., approximately 2 Hz.
+
+7. Interpret the FFT plot for this data log. What do the peaks in the FFT represent?
+
+8. Why is the plot symmetric with respect to the central frequency of 50 Hz?
+
+9. What is this frequency called?
+
+10. Assume the signal is bandlimited with no frequencies higher than $B$ hertz. Why do we need to sample signals with a sample rate of $f_s > 2B$? What happens if a signal is sampled with exactly twice the bandlimit $f_s = 2B$?
